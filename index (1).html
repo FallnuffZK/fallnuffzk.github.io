@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naufal Dzaki — Portfolio</title>
+<meta name="description" content="Portfolio of Naufal Dzaki, Information Systems student at Universitas Pamulang. Digital marketing, e-commerce, basic C++ and MySQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#070707;
+  --crypt:#111;
+  --bone:#f1f1f1;
+  --silver:#c9c9c9;
+  --ash:#8d8d8d;
+  --black-letter:'UnifrakturCook','Old English Text MT',Georgia,serif;
+  --serif:'Cormorant Garamond',Garamond,'Times New Roman',serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    linear-gradient(180deg,#050505 0%,#0e0e0e 55%,#202020 100%) fixed;
+  color:var(--bone);
+  font-family:var(--serif);
+  font-size:1.2rem;
+  line-height:1.65;
+  min-height:100vh;
+}
+a{color:var(--bone);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--ash)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+
+/* Background scenery */
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.light{position:fixed;top:0;left:0;width:500px;height:500px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.17),rgba(255,255,255,.05) 40%,transparent 68%);
+  mix-blend-mode:screen;transform:translate(-999px,-999px);will-change:transform}
+.dragon,.castles{will-change:transform}
+.scene{position:fixed;pointer-events:none;z-index:-1}
+.dragon{top:4vh;right:-3vw;width:min(72vw,780px);height:auto;opacity:.9}
+.castles{bottom:0;left:50%;transform:translateX(-50%);width:max(100vw,1000px);height:auto}
+
+main{
+  max-width:48rem;margin:0 auto;padding:0 1.75rem 4rem;
+  background:rgba(7,7,7,.66);
+  border-left:1px solid rgba(255,255,255,.08);
+  border-right:1px solid rgba(255,255,255,.08);
+}
+
+/* Hero: gothic arched window */
+.hero{text-align:center;padding:4rem 0 2rem}
+.arch{
+  position:relative;width:min(15rem,70vw);aspect-ratio:3/4;margin:0 auto 2rem;
+  border:2px solid var(--bone);
+  border-radius:50% 50% 0 0 / 38% 38% 0 0;
+  background:linear-gradient(180deg,#2a2a2a,var(--crypt) 85%);
+  box-shadow:0 0 0 6px #070707,0 0 0 7px #555,0 0 50px rgba(255,255,255,.18);
+  overflow:hidden;display:grid;place-items:center;
+  animation:glow 5s ease-in-out infinite;
+}
+.arch .mono{font-family:var(--black-letter);font-size:5rem;color:var(--bone);opacity:.85}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+@keyframes glow{
+  0%,100%{box-shadow:0 0 0 6px #070707,0 0 0 7px #555,0 0 40px rgba(255,255,255,.12)}
+  50%{box-shadow:0 0 0 6px #070707,0 0 0 7px #555,0 0 80px rgba(255,255,255,.3)}
+}
+h1{
+  font-family:var(--black-letter);font-weight:700;
+  font-size:clamp(3rem,10vw,5.2rem);line-height:1.05;color:var(--bone);
+  text-shadow:0 0 30px rgba(255,255,255,.3);
+}
+.tagline{font-style:italic;color:var(--silver);font-size:1.35rem;margin-top:.6rem}
+.hero p.lead{max-width:34rem;margin:1.5rem auto 0}
+.cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.btn{
+  display:inline-block;padding:.65rem 1.6rem;border:1px solid var(--bone);color:var(--bone);
+  text-decoration:none;font-weight:600;letter-spacing:.04em;
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);
+  transition:background .2s,color .2s;
+}
+.btn:hover,.btn.solid{background:var(--bone);color:var(--void)}
+.btn.solid:hover{background:var(--silver)}
+
+/* Dividers */
+.rule{display:flex;align-items:center;gap:1rem;margin:3.5rem 0 2rem}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent)}
+.rule span{font-family:var(--black-letter);font-size:1.9rem;color:var(--bone);white-space:nowrap}
+
+h3{font-size:1.35rem;font-weight:600;color:var(--bone)}
+.meta{color:var(--ash);font-style:italic;font-size:1.05rem}
+.entry{border-left:2px solid #555;padding:.2rem 0 .2rem 1.25rem;margin-bottom:1.75rem}
+.entry p{margin-top:.5rem}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem 2.5rem}
+.skills h3{color:var(--silver);margin-bottom:.4rem}
+ul.gem{list-style:none;padding:0}
+ul.gem li{padding-left:1.4rem;position:relative}
+ul.gem li::before{content:"";position:absolute;left:.15rem;top:.7em;width:.45rem;height:.45rem;background:var(--bone);transform:rotate(45deg)}
+
+.scrolls{display:grid;gap:1.25rem}
+.scroll{
+  border:1px solid rgba(255,255,255,.35);background:rgba(17,17,17,.85);padding:1.2rem 1.4rem;
+  border-radius:2px 2px 18px 2px;
+}
+.scroll h3{font-family:var(--black-letter);font-size:1.6rem;font-weight:700}
+.badge{display:inline-block;margin-top:.5rem;padding:0 .7rem;border:1px solid var(--ash);color:var(--silver);font-size:.95rem;border-radius:99px}
+
+.contact{text-align:center}
+.contact ul{list-style:none;padding:0;display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:1rem}
+footer{text-align:center;color:var(--ash);font-size:.95rem;padding:2rem 1rem;background:rgba(5,5,5,.8);border-top:1px solid rgba(255,255,255,.15)}
+
+@media (max-width:700px){main{border:0;background:rgba(7,7,7,.74)}}
+@media (prefers-reduced-motion:reduce){.arch{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="light" aria-hidden="true"></div>
+
+<!-- Dragon crossing the moon -->
+<svg class="scene dragon" viewBox="900 40 700 360" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="moonglow"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="moon" cx=".4" cy=".4"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#a8a8a8"/></radialGradient>
+  </defs>
+  <circle cx="1180" cy="230" r="170" fill="url(#moonglow)"/>
+  <circle cx="1180" cy="230" r="95" fill="url(#moon)"/>
+  <g fill="#000" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M1230 275 C1220 210 1190 150 1130 110 Q1150 170 1140 195 Q1160 215 1170 245 Q1195 255 1230 285Z" opacity=".85"/>
+    <path d="M965 245 L1000 235 L1015 212 L1030 238 C1070 235 1110 255 1150 262 C1190 262 1230 258 1270 268 C1340 285 1420 320 1500 330 C1540 335 1560 350 1565 372 C1530 355 1500 352 1470 352 C1400 350 1330 325 1270 305 C1220 300 1180 300 1150 295 C1110 290 1060 275 1030 262 L1000 268 L965 255Z"/>
+    <path d="M1240 270 C1270 200 1330 130 1440 80 Q1400 150 1385 175 Q1375 200 1345 215 Q1335 235 1305 245 Q1290 260 1265 282Z"/>
+    <path d="M1200 300 L1188 336 L1204 330 L1212 346 L1222 306Z"/>
+    <path d="M1250 305 L1244 338 L1259 332 L1266 346 L1275 312Z"/>
+    <path d="M1030 238 L1045 214 L1052 242Z"/>
+    <path d="M1565 372 L1590 366 L1575 384 L1595 392 L1560 388Z"/>
+  </g>
+  <circle cx="991" cy="245" r="2.5" fill="#fff"/>
+</svg>
+
+<!-- Mountains and castles -->
+<svg class="scene castles" viewBox="0 0 1600 560" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="0,560 0,360 120,280 260,360 380,220 520,340 700,270 880,380 1000,300 1180,400 1320,340 1460,380 1600,300 1600,560" fill="#121212"/>
+  <path d="M1000 560 C1100 460 1300 450 1450 480 C1520 495 1580 520 1600 560Z" fill="#0b0b0b"/>
+
+  <!-- distant castle -->
+  <g fill="#040404" stroke="rgba(255,255,255,.14)">
+    <rect x="1230" y="395" width="140" height="125"/>
+    <rect x="1220" y="365" width="28" height="155"/><polygon points="1214,365 1234,310 1254,365"/>
+    <rect x="1352" y="355" width="28" height="165"/><polygon points="1346,355 1366,295 1386,355"/>
+    <rect x="1285" y="335" width="40" height="100"/><polygon points="1278,335 1305,265 1332,335"/>
+    <line x1="1230" y1="391" x2="1370" y2="391" stroke="#040404" stroke-width="9" stroke-dasharray="10 8"/>
+  </g>
+  <rect x="1298" y="360" width="8" height="16" fill="#ddd" opacity=".8"/>
+  <rect x="1362" y="385" width="7" height="14" fill="#ddd" opacity=".7"/>
+
+  <!-- main castle -->
+  <g fill="#030303" stroke="rgba(255,255,255,.16)">
+    <rect x="150" y="400" width="620" height="160"/>
+    <rect x="380" y="220" width="120" height="340"/>
+    <rect x="415" y="110" width="50" height="110"/><polygon points="405,110 440,10 475,110"/>
+    <rect x="170" y="280" width="70" height="280"/><polygon points="160,280 205,200 250,280"/>
+    <rect x="690" y="310" width="70" height="250"/><polygon points="680,310 725,230 770,310"/>
+    <rect x="290" y="340" width="50" height="220"/><polygon points="282,340 315,280 348,340"/>
+    <g stroke="#030303" stroke-width="11" stroke-dasharray="13 11">
+      <line x1="150" y1="395" x2="770" y2="395"/>
+      <line x1="380" y1="215" x2="500" y2="215"/>
+    </g>
+  </g>
+  <g fill="#e6e6e6" opacity=".85">
+    <rect x="433" y="140" width="14" height="28"/>
+    <rect x="430" y="260" width="20" height="36"/>
+    <rect x="197" y="320" width="12" height="24"/>
+    <rect x="717" y="350" width="12" height="22"/>
+    <rect x="307" y="375" width="10" height="20"/>
+  </g>
+  <path d="M520 560 V480 a25 25 0 0 1 50 0 V560Z" fill="#cfcfcf" opacity=".16"/>
+  <rect x="0" y="535" width="1600" height="25" fill="#020202"/>
+</svg>
+
+<main>
+
+<header class="hero">
+  <div class="arch">
+    <span class="mono" aria-hidden="true">ND</span>
+    <!-- Put your photo in the same folder as foto.jpg. Without it, the ND monogram shows instead. -->
+    <img src="foto.jpg" alt="Portrait of Naufal Dzaki" onerror="this.remove()">
+  </div>
+  <h1>Naufal Dzaki</h1>
+  <p class="tagline">Information Systems student, keeper of digital storefronts</p>
+  <p class="lead">I study Information Systems at Universitas Pamulang. I spent five months running online stores and TikTok content, and now I’m learning to write the code behind them.</p>
+  <nav class="cta" aria-label="Main">
+    <a class="btn solid" href="#projects">View projects</a>
+    <a class="btn" href="#contact">Get in touch</a>
+  </nav>
+</header>
+
+<section id="about" aria-labelledby="t-about">
+  <div class="rule"><span id="t-about">About</span></div>
+  <p>I graduated from SMK Negeri 41 Jakarta in Digital Business with a final grade of 87.75, then began my Bachelor’s in Information Systems at Universitas Pamulang. During my internship I answered customers, followed up on promotions, and kept stores running across three marketplaces.</p>
+  <p style="margin-top:1rem">Now I’m adding a technical side: basic C++ and MySQL. My goal is to combine hands-on e-commerce experience with the skills to build the systems behind it.</p>
+</section>
+
+<section id="experience" aria-labelledby="t-exp">
+  <div class="rule"><span id="t-exp">Experience</span></div>
+  <div class="entry">
+    <h3>Digital Marketing &amp; E-commerce Intern</h3>
+    <div class="meta">PT. Dua Juragan Inti, 2025, five months</div>
+    <p>Produced creative TikTok content that grew traffic, managed the daily operations of online stores on Shopee, Tokopedia, and TikTok Shop, and ran promotion follow-ups and customer communication to turn interest into sales.</p>
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="t-skills">
+  <div class="rule"><span id="t-skills">Skills</span></div>
+  <div class="skills">
+    <div>
+      <h3>Technical</h3>
+      <ul class="gem">
+        <li>C++ (basic)</li>
+        <li>MySQL (basic)</li>
+        <li>Canva (basic graphic design)</li>
+        <li>CapCut (basic video editing)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Marketing</h3>
+      <ul class="gem">
+        <li>Content creation</li>
+        <li>Social media management</li>
+        <li>Marketplace optimization</li>
+        <li>Bilingual copywriting</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Personal</h3>
+      <ul class="gem">
+        <li>Digital communication</li>
+        <li>Time management</li>
+        <li>Quick to learn new tools</li>
+        <li>Teamwork</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" aria-labelledby="t-proj">
+  <div class="rule"><span id="t-proj">Projects</span></div>
+  <p style="margin-bottom:1.25rem">My first repositories are still in the forge. These two come first.</p>
+  <div class="scrolls">
+    <article class="scroll">
+      <h3>Console Cashier in C++</h3>
+      <p>A terminal cashier program: enter items, compute totals and discounts, and print a receipt. Built with basic C++.</p>
+      <span class="badge">Planned</span>
+      <!-- When finished, replace the badge with: <a href="https://github.com/FallnuffZK/cashier-cpp">View on GitHub</a> -->
+    </article>
+    <article class="scroll">
+      <h3>Online Store Database</h3>
+      <p>A MySQL schema for products, customers, and orders, with simple sales-report queries.</p>
+      <span class="badge">Planned</span>
+      <!-- When finished, replace the badge with: <a href="https://github.com/FallnuffZK/store-database">View on GitHub</a> -->
+    </article>
+  </div>
+</section>
+
+<section id="education" aria-labelledby="t-edu">
+  <div class="rule"><span id="t-edu">Education &amp; Certifications</span></div>
+  <div class="entry">
+    <h3>B.Sc. Information Systems, Universitas Pamulang</h3>
+    <div class="meta">Current student, first semester</div>
+  </div>
+  <div class="entry">
+    <h3>Digital Business, SMK Negeri 41 Jakarta</h3>
+    <div class="meta">2023–2026, final grade 87.75 out of 100</div>
+  </div>
+  <div class="entry">
+    <h3>TOEIC Listening &amp; Reading: 885</h3>
+    <div class="meta">Out of a maximum 990, tested April 2026</div>
+  </div>
+  <div class="entry">
+    <h3>UKBI Adaptive: 592, Superior</h3>
+    <div class="meta">Indonesian Language Proficiency Test</div>
+  </div>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="t-contact">
+  <div class="rule"><span id="t-contact">Contact</span></div>
+  <p>Open to internships and weekday part-time work.</p>
+  <ul>
+    <li><a href="mailto:nofallthezachey@gmail.com">nofallthezachey@gmail.com</a></li>
+    <li><a href="https://github.com/FallnuffZK" rel="noopener">GitHub</a></li>
+  </ul>
+</section>
+
+</main>
+<footer>© Naufal Dzaki, Jakarta</footer>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dragon=document.querySelector('.dragon'),castles=document.querySelector('.castles'),
+      light=document.querySelector('.light'),cv=document.getElementById('stars'),ctx=cv.getContext('2d');
+  var W,H,mx=.5,my=.5,tx=.5,ty=.5,px=-999,py=-999,stars=[];
+  function size(){
+    W=cv.width=innerWidth;H=cv.height=innerHeight;stars=[];
+    var n=Math.round(W*H/9000);
+    for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H*.8,r:Math.random()*1.2+.3,p:Math.random()*6.28,ox:0,oy:0});
+  }
+  addEventListener('resize',size);size();
+  if(!reduce){
+    addEventListener('pointermove',function(e){tx=e.clientX/W;ty=e.clientY/H;px=e.clientX;py=e.clientY;});
+    document.addEventListener('pointerleave',function(){px=py=-999;tx=ty=.5;});
+  }
+  function frame(t){
+    mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+    var dx=mx-.5,dy=my-.5;
+    dragon.style.transform='translate('+(-dx*40)+'px,'+(-dy*24)+'px) rotate('+(dx*4)+'deg)';
+    castles.style.transform='translateX(calc(-50% + '+(-dx*14)+'px)) translateY('+(-dy*6)+'px)';
+    light.style.transform='translate('+(px-250)+'px,'+(py-250)+'px)';
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';
+    for(var i=0;i<stars.length;i++){
+      var s=stars[i],ddx=s.x-px,ddy=s.y-py,d=Math.sqrt(ddx*ddx+ddy*ddy)||1,a=.35+.25*Math.sin(t/900+s.p);
+      if(d<150){var k=1-d/150;a+=k*.6;s.ox+=(ddx/d*k*14-s.ox)*.1;s.oy+=(ddy/d*k*14-s.oy)*.1;}
+      else{s.ox*=.92;s.oy*=.92;}
+      ctx.globalAlpha=Math.min(a,1);ctx.beginPath();ctx.arc(s.x+s.ox,s.y+s.oy,s.r,0,6.283);ctx.fill();
+    }
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
